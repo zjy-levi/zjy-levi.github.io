@@ -1,0 +1,53 @@
+---
+layout: default
+---
+{% assign translations = site.blogs | where: "translation_key", page.translation_key | sort: "lang" %}
+{% if page.lang == "zh" %}
+  {% assign back_label = "返回主页" %}
+  {% assign language_label = "切换语言" %}
+  {% assign share_label = "复制链接" %}
+  {% assign cite_label = "复制引用" %}
+  {% assign copied_label = "链接已复制" %}
+  {% assign citation_copied_label = "BibTeX 引用已复制" %}
+  {% assign copy_failed_label = "复制失败，请复制浏览器地址栏中的链接。" %}
+  {% assign citation_failed_label = "复制失败，请手动选择并复制下方的 BibTeX 引用。" %}
+{% else %}
+  {% assign back_label = "Back to homepage" %}
+  {% assign language_label = "Article language" %}
+  {% assign share_label = "Copy link" %}
+  {% assign cite_label = "Copy citation" %}
+  {% assign copied_label = "Link copied" %}
+  {% assign citation_copied_label = "BibTeX citation copied" %}
+  {% assign copy_failed_label = "Could not copy the link. Please copy it from your browser's address bar." %}
+  {% assign citation_failed_label = "Could not copy the citation. Please select and copy the BibTeX below." %}
+{% endif %}
+
+<div class="blog-post">
+  <div class="blog-toolbar">
+    <a class="blog-back" href="{{ '/' | relative_url }}#-blogs" target="_self"><i class="fas fa-arrow-left" aria-hidden="true"></i> {{ back_label }}</a>
+    <nav class="seg-control blog-language" aria-label="{{ language_label }}">
+      {% for translation in translations %}
+        <a class="seg-btn{% if translation.url == page.url %} active{% endif %}" href="{{ translation.url | relative_url }}" hreflang="{{ translation.lang }}" lang="{{ translation.lang }}" target="_self"{% if translation.url == page.url %} aria-current="page"{% endif %}>{% if translation.lang == "zh" %}中文{% else %}English{% endif %}</a>
+      {% endfor %}
+    </nav>
+  </div>
+
+  <header class="blog-header">
+    <h1>{{ page.title | escape }}</h1>
+    <p class="blog-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time><span aria-hidden="true"> · </span><span itemprop="author">{{ page.author | escape }}</span></p>
+  </header>
+
+  <div class="blog-body">
+    {{ content }}
+  </div>
+
+  <footer class="blog-footer">
+    <div class="blog-footer__actions">
+      <button class="seg-toggle-btn blog-share" type="button" data-share-url="{{ page.url | relative_url }}" data-copied="{{ copied_label }}" data-copy-failed="{{ copy_failed_label | escape }}"><i class="fas fa-link" aria-hidden="true"></i> {{ share_label }}</button>
+      <button class="seg-toggle-btn blog-copy-citation" type="button" data-copy-target="blog-bibtex" data-copied="{{ citation_copied_label }}" data-copy-failed="{{ citation_failed_label | escape }}"><i class="fas fa-quote-right" aria-hidden="true"></i> {{ cite_label }}</button>
+    </div>
+    <p class="blog-share-status" role="status" aria-live="polite"></p>
+    {% include blog-citation.html %}
+    <p class="blog-footer__back"><a class="blog-back" href="{{ '/' | relative_url }}#-blogs" target="_self"><i class="fas fa-arrow-left" aria-hidden="true"></i> {{ back_label }}</a></p>
+  </footer>
+</div>

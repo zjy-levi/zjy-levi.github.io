@@ -1,0 +1,25 @@
+# main links
+main:
+  - title: "About Me"
+    url: "#-about-me"
+
+  - title: "Research Interests"
+    url: "#-research-interests"
+
+  - title: "News"
+    url: "#-news"
+
+  - title: "Research Projects"
+    url: "#-research-projects"
+
+  - title: "Blogs"
+    url: "#-blogs"
+
+  - title: "Education & Honors"
+    url: "#-education-honors"
+
+  - title: "Conference Presentations"
+    url: "#-conference-presentations"
+
+  - title: "Contact"
+    url: "#-contact"

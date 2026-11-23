@@ -1,0 +1,135 @@
+# Site Settings
+title                    : "Jinyu Zhang"
+description              : "Ph.D. Student in Quantitative Marketing at HKU Business School"
+visiting                 :
+direction                : "AI · Marketing · Computational Social Science"
+repository               : "zjy-levi/zjy-levi.github.io"
+url                      : "https://zjy-levi.github.io"
+baseurl                  : ""
+
+# SEO Related
+google_site_verification :
+bing_site_verification   :
+baidu_site_verification  :
+
+# Site Author
+author:
+  name          : "Jinyu Zhang"
+  avatar        : "images/jinyu-avatar.svg"
+  email         : "zjy2720163328@gmail.com"
+  github        : "zjy-levi"
+  linkedin      : "ZhangJY02"
+  hku_profile   : "https://www.hkubs.hku.hk/people/jinyu-zhang/"
+
+
+# Reading Files
+include:
+  - .htaccess
+  - _pages
+  - files
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - README.md
+  - "*.sublime-project"
+  - "*.sublime-workspace"
+  - .asset-cache
+  - .bundle
+  - .jekyll-assets-cache
+  - .sass-cache
+  - CHANGELOG
+  - Capfile
+  - Gemfile
+  - Gruntfile.js
+  - LICENSE
+  - README
+  - Rakefile
+  - config
+  - gulpfile.js
+  - log
+  - node_modules
+  - package.json
+  - tmp
+  - vendor
+keep_files:
+  - .git
+  - .svn
+encoding: "utf-8"
+markdown_ext: "markdown,mkdown,mkdn,mkd,md"
+
+
+# Conversion
+markdown: kramdown
+highlighter: rouge
+lsi: false
+excerpt_separator: "\n\n"
+incremental: false
+
+
+# Markdown Processing
+kramdown:
+  input: GFM
+  math_engine: mathjax
+  hard_wrap: false
+  auto_ids: true
+  footnote_nr: 1
+  entity_output: as_char
+  toc_levels: 1..6
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+  enable_coderay: false
+
+# Blog collection
+collections:
+  blogs:
+    output: true
+    permalink: /blogs/:path/
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default
+      author_profile: true
+  - scope:
+      path: ""
+      type: blogs
+    values:
+      layout: blog
+      author_profile: false
+      author: "Jinyu Zhang"
+      citation_author: "Jinyu Zhang"
+
+
+# Sass/SCSS
+sass:
+  sass_dir: _sass
+  style: compressed
+
+
+# Outputting
+permalink: /:categories/:title/
+timezone: Asia/Hong_Kong
+
+
+# Plugins
+plugins:
+  - jekyll-paginate
+  - jekyll-sitemap
+  - jekyll-gist
+  - jekyll-feed
+  - jekyll-redirect-from
+whitelist:
+  - jekyll-paginate
+  - jekyll-sitemap
+  - jekyll-gist
+  - jekyll-feed
+  - jemoji
+
+
+# HTML Compression
+compress_html:
+  clippings: all
+  ignore:
+    envs: development
