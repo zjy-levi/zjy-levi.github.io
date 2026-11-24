@@ -1,25 +1,27 @@
-# Jinyu Zhang — Academic Homepage
+# Jinyu Zhang — Personal Website and CV
 
-Personal academic website for Jinyu Zhang, a Ph.D. student in Quantitative Marketing at HKU Business School.
+Private source repository for the personal academic website and CV. GitHub Pages is not enabled.
 
-This site uses Jekyll and the Minimal Mistakes theme. Its layout and custom theme features are adapted from [black-yt/black-yt.github.io](https://github.com/black-yt/black-yt.github.io); the original MIT license and copyright notice are retained in `LICENSE`.
+## Contents
 
-## Content
+- `website/` — Jekyll website source. See [`website/README.md`](website/README.md) for the site details.
+- `CV/` — LaTeX CV source and the compiled `CV.pdf`.
+- `fonts/Main/` — TeX Gyre Termes font files used by the CV, with their license and manifest.
 
-- `_pages/includes/intro.md` — biography and research interests
-- `_pages/includes/pub.md` — working papers and presentations listed under each paper
-- `_pages/includes/honors.md` — education and awards
-- `_pages/includes/others.md` — contact links
-- `_config.yml` — site identity and profile links
-
-The profile image is a temporary initials mark and can be replaced with a portrait in `images/jinyu-avatar.svg` and `_config.yml`.
-
-## Local development
-
-Ruby 3.3 is recommended for the locked Jekyll toolchain. With Ruby and Bundler installed, run:
+## Preview the website locally
 
 ```sh
-./run_server.sh
+cd website
+bundle install
+bundle exec jekyll serve
 ```
 
-The launcher prefers Homebrew Ruby 3.3 when available and sets UTF-8 for the legacy Sass converter. Then open `http://localhost:4000`.
+## Rebuild the CV
+
+```sh
+cd CV
+xelatex CV.tex
+xelatex CV.tex
+```
+
+The website source is kept under `website/`; if deployment is enabled later, use a GitHub Actions workflow that builds from that directory.

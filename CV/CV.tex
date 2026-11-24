@@ -1,0 +1,137 @@
+% !TEX program = xelatex
+% Academic CV based on the supplied Zhang, Walter CV reference.
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,left=0.85in,right=0.85in,top=0.78in,bottom=0.62in]{geometry}
+\usepackage{fontspec}
+\setmainfont[
+  Path=../fonts/Main/,
+  Extension=.otf,
+  UprightFont=texgyretermes-regular,
+  BoldFont=texgyretermes-bold,
+  ItalicFont=texgyretermes-italic,
+  BoldItalicFont=texgyretermes-bolditalic
+]{texgyretermes}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{fontawesome5}
+\usepackage{hyperref}
+
+\definecolor{cvred}{RGB}{158,18,24}
+\definecolor{cvblue}{RGB}{46,91,151}
+\definecolor{promptgray}{gray}{0.52}
+\hypersetup{colorlinks=true,urlcolor=cvblue,linkcolor=cvblue,citecolor=cvblue}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.2em,topsep=0.2em,itemsep=0.1em,parsep=0pt}
+
+\newcommand{\cvplaceholder}[1]{\textcolor{promptgray}{\textit{[#1]}}}
+\newcommand{\cvlink}[3]{\href{#1}{\textcolor{cvblue}{#2\hspace{0.35em}#3}}}
+\newcommand{\cvsection}[1]{%
+  \vspace{1.05em}%
+  \noindent{\color{cvred}\rule[0.13em]{1.05in}{3.5pt}\hspace{0.16in}%
+    \large #1\par}%
+  \vspace{0.35em}%
+}
+\newcommand{\cvrow}[2]{%
+  \noindent\makebox[1.05in][r]{\textcolor{promptgray}{\itshape #1}}%
+  \hspace{0.18in}%
+  \begin{minipage}[t]{\dimexpr\linewidth-1.23in\relax}#2\end{minipage}\par
+  \vspace{0.35em}%
+}
+\newcommand{\cvsubheading}[1]{\vspace{0.25em}\textbf{#1}\par\vspace{0.15em}}
+\newcommand{\cvupdated}{\the\year/\ifnum\month<10 0\fi\the\month}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[R]{\footnotesize\textcolor{gray}{Updated \cvupdated\quad\thepage/\pageref{LastPage}}}
+\setlength{\footskip}{20pt}
+
+\begin{document}
+
+\noindent\begin{minipage}[t]{0.53\linewidth}
+  \vspace{0pt}
+  {\fontsize{29}{33}\selectfont\scshape Jinyu Zhang}\par
+  \vspace{0.25em}
+  {\Large\itshape\color{cvblue}curriculum vitae}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\linewidth}
+  \vspace{0pt}\raggedleft\small
+  \cvlink{mailto:zjy2720163328@gmail.com}{\faEnvelope}{zjy2720163328@gmail.com}\\
+  \textcolor{cvblue}{\faPhone}\hspace{0.35em}(+852) 5958-2651\\
+  \cvlink{https://github.com/zjy-levi}{\faGithub}{GitHub: zjy-levi}\\
+  \cvlink{https://www.linkedin.com/in/ZhangJY02}{\faLinkedin}{LinkedIn: ZhangJY02}\\
+  \cvlink{https://www.hkubs.hku.hk/people/jinyu-zhang/}{\faUniversity}{HKU profile}
+\end{minipage}
+
+\cvsection{Education}
+\cvrow{2025--Present}{\textbf{The University of Hong Kong (HKU), Business School}\\
+  Ph.D. in Marketing (Quantitative Marketing), expected 2029\\
+  Advisor: Prof. \href{https://www.hkubs.hku.hk/people/junhong-chu/}{Junhong Chu}}
+\cvrow{2020--2024}{\textbf{Xi'an Jiaotong University (XJTU)}\\
+  B.B.A. in Big Data Management and Application}
+\cvrow{2021--2024}{\textbf{Xi'an Jiaotong University--China Construction Bank Financial Technology Elite Program}\\
+  B.Econ. in Financial Technology}
+
+\cvsection{Personal Information}
+I am a Ph.D. student in Quantitative Marketing at HKU Business School, advised by Prof. \href{https://www.hkubs.hku.hk/people/junhong-chu/}{Junhong Chu}. My research lies at the intersection of Artificial Intelligence, Marketing, and Computational Social Science. I study how AI agents represent and simulate human behavior, and how human--agent interactions shape consumer decisions and market dynamics.
+
+Methodologically, I combine field and quasi-experiments, causal machine learning, large language models, and multimodal representation learning. My long-term ambition is to help build a \textbf{behavioral world model for the social sciences} that can represent, simulate, and predict behavior in markets and society.
+
+\cvsection{Research Interests}
+\cvrow{Topics}{Agentic AI, Human--Agent Interaction, Causal Inference, and Digital Markets}
+\cvrow{Methods}{Field Experiments, Quasi-Experimental Designs, Causal Inference, Double Machine Learning, Large Language Models, and Multimodal Representation Learning}
+\cvrow{Vision}{A behavioral world model for the social sciences}
+
+\cvsection{Research Experience}
+\cvrow{2025--Present}{\href{https://willwang.ai/en/ai-lab}{\textbf{Research Associate, AI\textsuperscript{2} Lab, CMAO}}, HKU Business School}
+\cvrow{2024--2025}{\textbf{Research Assistant}, HKU Business School\\Advisor: Prof. \href{https://www.hkubs.hku.hk/people/junhong-chu/}{Junhong Chu}}
+\cvrow{2023--2024}{\textbf{Research Assistant}, Peking University HSBC Business School\\Advisor: Prof. \href{https://english.phbs.pku.edu.cn/info/3812/44482.htm}{Chuang Tang}}
+
+\cvsection{Working Papers}
+\cvrow{Under review}{\textbf{Beyond Audiovisual Fit: Semantic Congruence, Temporal Synchronization, and Engagement in Short-Form Videos}\\
+  with \href{https://www.hkubs.hku.hk/people/junhong-chu/}{Junhong Chu}. Submitted to \textit{Management Science}.\\
+  Examines how audio--visual semantic congruence and temporal synchronization relate to engagement. Analyzes 120,815 TikTok videos from 1,656 creators using multimodal representation learning and double machine learning.\\
+  \textit{Presentation:} 2026 HKU Virtual Brown Bag (online); presented by Jinyu Zhang.}
+\cvrow{Ready for submission}{\textit{Unpacking the Incentive Conditions of Referral Programs: Evidence from a Large-Scale Field Experiment}\\
+  With \href{https://www.hkubs.hku.hk/people/mengzhou-austin-zhuang/}{Mengzhou (Austin) Zhuang}. Manuscript in preparation for journal submission.\\
+  Examines conditional and unconditional referral incentives in a large-scale field experiment.\\
+  \textit{Presentations:} Forthcoming: \href{https://emac2027.org/}{EMAC Spring Conference}, Luiss University, Rome, Italy; scheduled presentation by \href{https://www.hkubs.hku.hk/people/mengzhou-austin-zhuang/}{Mengzhou (Austin) Zhuang}; Jinyu Zhang, coauthor.\\
+  2026: \href{https://novasbe.maglr.com/2026-isms-marketing-science-conference}{ISMS Marketing Science Conference}, Nova School of Business and Economics, Carcavelos, Portugal; presented by coauthor Mengzhou (Austin) Zhuang.\\
+  2026: \href{https://conferences.emac.academy/2026spring/}{European Marketing Academy (EMAC) Annual Conference}, University of Bath School of Management, Bath, United Kingdom; presented by coauthor Mengzhou (Austin) Zhuang.\\
+  2025: HKU Virtual Brown Bag (online); presented by \href{https://www.hkubs.hku.hk/people/mengzhou-austin-zhuang/}{Mengzhou (Austin) Zhuang}; Jinyu Zhang, coauthor.}
+\cvrow{In progress}{\textit{When AI Plays Along or Plays Against: Evidence from a Multi-Arm Field Experiment in Online Gaming}\\
+  With \href{https://www.hkubs.hku.hk/people/mengzhou-austin-zhuang/}{Mengzhou (Austin) Zhuang}. Manuscript in revision.\\
+  Studies how AI collaborators and competitors affect participation, engagement, and monetization.\\
+  \textit{Presentation:} 2026 \href{https://novasbe.maglr.com/2026-isms-marketing-science-conference}{ISMS Marketing Science Conference}, Nova School of Business and Economics, Carcavelos, Portugal; presented by Jinyu Zhang.}
+\cvrow{In progress}{\textit{Human--AI Trust and Interaction in Agentic Environments} [working title]\\
+  With \href{https://www.hkubs.hku.hk/people/will-peichun-wang/}{Will Peichun Wang}. Ongoing; experimental stage.}
+
+\cvsection{Fellowships and Awards}
+\cvrow{2025}{FBE PhD Entrance Scholarship, The University of Hong Kong}
+\cvrow{2025}{Postgraduate Scholarship/Studentship, The University of Hong Kong}
+\cvrow{2023}{Outstanding Winner and Frank Giordano Award, MCM/ICM (Top 0.1\%)}
+\cvrow{2023}{Finalist, MCM/ICM (Top 1\%)}
+\cvrow{2023}{National Gold Prize, 8th China International College Students' Internet+ Competition}
+\cvrow{2023}{Best Paper Award, 9th Jingshi Xuezhe Forum and 5th Economics and Management Graduates Forum}
+\cvrow{2022}{National First Prize, UNIQLO Future Store Competition}
+\cvrow{2022}{Excellent Student, XJTU (Top 10\%); 10th UNIQLO Scholarship, one of five XJTU recipients (Undergrad Participant)}
+\cvrow{2021}{First-Class Scholarship, XJTU (Top 2\%); Outstanding Student Leader, XJTU (Top 2\%)}
+\cvrow{2020}{Provincial Excellent Student, Henan Province}
+
+\cvsection{Course Works}
+\textbf{Statistics:} Computational Statistics and Bayesian Learning\par
+\vspace{0.25em}
+\textbf{Economics:} Econometric Theory I; Microeconomic Theory; Applied Econometrics\par
+\vspace{0.25em}
+\textbf{Marketing:} Empirical Marketing Models; Field Experiments; Structural Models and Empirical Methods\par
+\vspace{0.25em}
+\textbf{Machine Learning:} Machine Learning and Predictive Modeling in Business Research; Machine Learning Empowered Business Intelligence (Audit)
+
+\end{document}
