@@ -6,17 +6,14 @@ main:
   - title: "Research Interests"
     url: "#-research-interests"
 
-  - title: "Research Projects"
-    url: "#-research-projects"
+  - title: "Working Papers"
+    url: "#-working-papers"
 
   - title: "Blogs"
     url: "#-blogs"
 
   - title: "Education & Honors"
     url: "#-education-honors"
-
-  - title: "Conference Presentations"
-    url: "#-conference-presentations"
 
   - title: "Contact"
     url: "#-contact"

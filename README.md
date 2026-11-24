@@ -7,9 +7,8 @@ This site uses Jekyll and the Minimal Mistakes theme. Its layout and custom them
 ## Content
 
 - `_pages/includes/intro.md` — biography and research interests
-- `_pages/includes/pub.md` — research projects and their current status
+- `_pages/includes/pub.md` — working papers and presentations listed under each paper
 - `_pages/includes/honors.md` — education and awards
-- `_pages/includes/talks.md` — conference presentations
 - `_pages/includes/others.md` — contact links
 - `_config.yml` — site identity and profile links
 
