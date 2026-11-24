@@ -338,7 +338,7 @@ h1:before, .anchor:before {
 /* image wrapper for badge overlay */
 .paper-box-image > div { position: relative; display: inline-block; }
 
-/* Segmented control — used for pub filter and news toggle */
+/* Segmented control — used for publication filtering */
 .seg-control {
   position: relative;
   display: inline-flex;
@@ -386,72 +386,6 @@ h1:before, .anchor:before {
 
 #pubFilter {
   margin: 0.5rem 0 1.25rem;
-}
-
-/* News Section Styles */
-.news-wrapper {
-    position: relative;
-    margin-bottom: 2em;
-}
-
-.news-content {
-    max-height: 300px;
-    overflow: hidden;
-    transition: max-height 0.35s ease;
-    -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
-}
-
-.news-content.expanded {
-    -webkit-mask-image: none;
-    mask-image: none;
-}
-
-
-
-.news-toggle-container {
-    text-align: center;
-    margin-top: -20px;
-    position: relative;
-    z-index: 10;
-}
-
-.news-content.expanded ~ .news-toggle-container {
-    margin-top: 0.75em;
-}
-
-.news-toggle-icon {
-    font-size: 0.78em;
-    transition: transform 0.35s ease;
-}
-
-.news-content.expanded ~ .news-toggle-container .news-toggle-icon {
-    transform: rotate(180deg);
-}
-
-.seg-toggle-btn {
-    appearance: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    background: linear-gradient(135deg, var(--c-bg-start) 0%, var(--c-bg-end) 100%);
-    border: 1.5px solid var(--c-border);
-    border-radius: 10px;
-    color: var(--c-text);
-    padding: 7px 28px;
-    font-size: 0.875rem;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-
-    &:hover {
-        background: linear-gradient(135deg, var(--c-hover-start) 0%, var(--c-hover-end) 100%);
-        border-color: var(--c-hover-border);
-        color: var(--c-hover-text);
-        transform: translateY(-1px);
-        box-shadow: 0 3px 12px rgba(var(--glow-rgb), 0.15);
-    }
 }
 
 /* Ask Me Anything Button */

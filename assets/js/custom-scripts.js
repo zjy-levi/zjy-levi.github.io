@@ -1,5 +1,5 @@
 /**
- * Custom scripts for news toggle, publication filtering, sidebar pin, and nav close
+ * Custom scripts for publication filtering, sidebar pin, and nav close
  */
 
 // ── Background wave-mosaic grid ──────────────────────────────────────────────
@@ -444,32 +444,6 @@ function moveSegIndicator(control, activeBtn) {
   indicator.style.width = activeBtn.offsetWidth + 'px';
 }
 
-// News Toggle — smooth animation using exact scrollHeight
-function toggleNews() {
-  var content = document.getElementById('newsContent');
-  var btn = document.getElementById('newsToggleBtn');
-  if (!content || !btn) return;
-
-  var btnText = btn.querySelector('span');
-  var isExpanded = content.classList.contains('expanded');
-
-  if (isExpanded) {
-    content.style.maxHeight = content.scrollHeight + 'px';
-    content.classList.remove('expanded');
-    requestAnimationFrame(function() { requestAnimationFrame(function() {
-      content.style.maxHeight = '300px';
-    }); });
-    if (btnText) btnText.textContent = 'Show More';
-  } else {
-    content.style.maxHeight = content.scrollHeight + 'px';
-    content.classList.add('expanded');
-    content.addEventListener('transitionend', function handler(e) {
-      if (e.propertyName === 'max-height') content.style.maxHeight = 'none';
-    }, { once: true });
-    if (btnText) btnText.textContent = 'Show Less';
-  }
-}
-
 document.addEventListener('DOMContentLoaded', function() {
   // Detach sidebar from Stickyfill
   var sidebar = document.querySelector('.sidebar');
@@ -504,9 +478,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // News toggle
-  var newsToggle = document.getElementById('newsToggleBtn');
-  if (newsToggle) newsToggle.addEventListener('click', toggleNews);
 });
 
 // Sidebar Pin — JS-based because CSS position:sticky is unreliable with the
