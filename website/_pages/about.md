@@ -1,22 +1,29 @@
 ---
 permalink: /
-title: ""
-excerpt: ""
+title: About Me
+description: "Jinyu Zhang is a Ph.D. student in Quantitative Marketing at HKU Business School."
 author_profile: true
-redirect_from: 
+redirect_from:
   - /about/
   - /about.html
 ---
+# Biography
 
-<span class='anchor' id='about-me'></span>
-{% include_relative includes/intro.md %}
+Jinyu Zhang is a Ph.D. student in Quantitative Marketing at HKU Business School, where he is advised by Professor [Junhong Chu](https://www.hkubs.hku.hk/people/junhong-chu/). His research examines how emerging technologies and evolving marketing practices reshape consumer behavior and digital markets, and how these changes create new opportunities for studying marketing phenomena. He uses field experiments, causal inference, machine learning, and multimodal data to study these questions.
 
-{% include_relative includes/pub.md %}
+Before beginning his doctoral studies, Jinyu earned a B.B.A. in Big Data Management and Application and a B.Econ. in Financial Technology at Xi’an Jiaotong University. He previously worked as a research assistant at HKU Business School and Peking University HSBC Business School. He is a Research Associate at the [AI² Lab](https://ai2lab.net/)@[CMAO](https://camo.hku.hk/) at HKU Business School now.
 
-{% include_relative includes/blogs.md %}
+## Education
 
-{% include_relative includes/honors.md %}
+- **The University of Hong Kong, Business School** — Ph.D. in Marketing (Quantitative Marketing), 2025–present.
+- **Xi’an Jiaotong University** — B.B.A. in Big Data Management and Application, 2020–2024.
+- **Xi’an Jiaotong University–China Construction Bank Financial Technology Elite Program** — B.Econ. in Financial Technology, 2021–2024.
 
-{% include_relative includes/others.md %}
+## Selected Honors
 
-<span class='anchor' id='end-page'></span>
+- **Postgraduate Scholarship**, The University of Hong Kong, 2025-2029.
+- **FBE PhD Entrance Scholarship**, The University of Hong Kong, 2025.
+- **Outstanding Winner and Frank Giordano Award**, MCM/ICM, 2023. Top 0.1%.
+- **National Gold Prize**, China International College Students’ Internet+ Competition, 2023.
+- **UNIQLO Scholarship**, 2022. 5 in XJTU
+- **First-Class Scholarship**, Xi’an Jiaotong University, 2021. Top 2%.

@@ -10,6 +10,22 @@
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
 </script>
 
+<script>
+  (function () {
+    var migrationKey = 'site-theme-dark-default-v1';
+    var theme = 'dark';
+    try {
+      var saved = localStorage.getItem('site-theme');
+      var migrated = localStorage.getItem(migrationKey) === '1';
+      if (saved === 'white' && migrated) theme = 'white';
+      else if (saved === 'yellow' || saved === 'blue' || saved === 'dark') theme = saved;
+      localStorage.setItem(migrationKey, '1');
+      localStorage.setItem('site-theme', theme);
+    } catch (e) {}
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+
 <!-- For all browsers -->
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 

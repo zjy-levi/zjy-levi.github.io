@@ -6,13 +6,13 @@ This site uses Jekyll and the Minimal Mistakes theme. Its layout and custom them
 
 ## Content
 
-- `_pages/includes/intro.md` — biography and research interests
-- `_pages/includes/pub.md` — working papers and presentations listed under each paper
-- `_pages/includes/honors.md` — education and awards
-- `_pages/includes/others.md` — contact links
+- `_pages/about.md` — third-person biography, education, and selected honors
+- `_pages/research.md` — working papers and ongoing projects
+- `_pages/blogs.md` — blog index
+- `_blogs/*.md` — English blog posts dated from the source record or its Notion last-edited date
 - `_config.yml` — site identity and profile links
 
-The profile image is a temporary initials mark and can be replaced with a portrait in `images/jinyu-avatar.svg` and `_config.yml`.
+The profile photo is `images/jinyu-photo.png`.
 
 ## Local development
 
@@ -23,3 +23,10 @@ Ruby 3.3 is recommended for the locked Jekyll toolchain. With Ruby and Bundler i
 ```
 
 The launcher prefers Homebrew Ruby 3.3 when available and sets UTF-8 for the legacy Sass converter. Then open `http://localhost:4000`.
+
+## Appearance
+
+- The Google Fonts import is in `_includes/head/custom.html`. Change the family name and requested weights there.
+- The global font stack is `$sans-serif` in `_sass/_variables.scss`; custom page typography is in `assets/css/main.scss` and follows that stack.
+- Body and page-title weights are configured with `$content-font-weight` and `$h1-font-weight` in `_sass/_config.scss`.
+- The dark theme is the default in `_layouts/default.html`; the theme choices are applied by `assets/js/custom-scripts.js`.

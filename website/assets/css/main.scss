@@ -43,10 +43,10 @@
 
 /* =====================================================================
    Theme System — 4 colour schemes via CSS custom properties
-   Switch by setting data-theme="" | "yellow" | "blue" | "dark" on <html>
+   The layout sets dark by default; switch via data-theme="" | "yellow" | "blue" | "dark".
    ===================================================================== */
 :root {
-  /* --- Pure White (default) --- */
+  /* --- Pure White fallback --- */
   --bg:              #ffffff;
   --masthead-bg:     #f5f5f5;
   --masthead-border: #e8e8e8;
@@ -517,12 +517,12 @@ h1:before, .anchor:before {
    Design Overrides — Modern AI Researcher Aesthetic
    ========================================================================== */
 
-/* 1. Font: Space Grotesk — geometric, modern, technical */
+/* 1. Use the global sans-serif stack for the page and profile areas. */
 body, .sidebar, .page__content, .author__name, .masthead {
-    font-family: 'Space Grotesk', "Trebuchet MS", Helvetica, sans-serif;
+    font-family: $sans-serif;
 }
 html { font-size: $font-size-base !important; } /* lock base — prevents theme reset.scss (15px) winning */
-body { font-weight: $content-font-weight; }     /* Space Grotesk medium */
+body { font-weight: $content-font-weight; }
 
 /* 2. Warm cream background — Claude-style low-saturation yellow */
 /* Only html gets the solid colour; body/#main are transparent so the
@@ -565,23 +565,15 @@ body, #main {
 
 .site-nav {
     width: 100%;
-    min-width: 0; /* prevent flex child from expanding page width */
-    overflow-x: auto; /* scroll container — isolates overflow from page */
-    scrollbar-width: none;
-    &::-webkit-scrollbar { display: none; }
 }
 
 .site-nav__links {
     display: flex;
-    flex-wrap: nowrap;          /* never let items stack vertically */
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     list-style: none;
-    /* min-width:100% → centered when fits; max-content → overflows right-only when narrow */
-    width: max-content;
-    min-width: 100%;
-    box-sizing: border-box;
-    margin: 0 auto;
+    margin: 0;
     padding: 6px 8px;
     gap: 4px;                   /* gap >= inset ring spread so rings never touch neighbours */
 }
@@ -1120,6 +1112,9 @@ body, #main {
         &:hover { color: #c8daf0; }
     }
 
+    .author-highlight { color: #e8e6df; }
+    .highlight-red { color: #ff8b8b; }
+
     .greedy-nav a:hover { color: #ffffff; }
 
     blockquote {
@@ -1176,59 +1171,4 @@ body, #main {
     }
 
     &:hover:not(.active) { transform: scale(1.18); }
-}
-
-/* (nav link styles now in .site-nav__link above) */
-
-/* Research project cards */
-.project-card {
-    border: 1px solid var(--paper-border);
-    border-radius: 10px;
-    padding: 1.1em 1.25em;
-    margin: 0 0 1em;
-    background: var(--bg);
-    transition: box-shadow 0.22s ease, transform 0.22s ease, background 0.22s ease;
-
-    &:hover {
-        background: var(--paper-hover);
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
-        transform: translateY(-2px);
-    }
-
-    p { margin: 0.35em 0; }
-}
-
-.project-card__meta {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.55em;
-    color: #666;
-    font-size: 0.86em;
-}
-
-.project-card__title {
-    margin: 0.45em 0 0.55em;
-    font-size: 1.08em;
-    line-height: 1.4;
-}
-
-.project-status {
-    display: inline-block;
-    padding: 0.18em 0.65em;
-    border-radius: 999px;
-    font-size: 0.88em;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.project-status--review { background: #f8e9df; color: #8d451e; }
-.project-status--ready { background: #e7edf5; color: #31557b; }
-.project-status--progress { background: #ececec; color: #555; }
-
-[data-theme="dark"] {
-    .project-card__meta { color: #aaa; }
-    .project-status--review { background: #4b2c1c; color: #ffd0ad; }
-    .project-status--ready { background: #20364e; color: #c4ddfb; }
-    .project-status--progress { background: #343430; color: #d0cec7; }
 }

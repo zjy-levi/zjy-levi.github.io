@@ -1,5 +1,5 @@
 /**
- * Custom scripts for publication filtering, sidebar pin, and nav close
+ * Custom scripts for publication filtering and sidebar pin
  */
 
 // ── Background wave-mosaic grid ──────────────────────────────────────────────
@@ -112,9 +112,17 @@
     });
   }
 
-  // Apply saved theme immediately (before DOMContentLoaded to avoid flash)
-  var saved = 'white';
-  try { saved = localStorage.getItem('site-theme') || 'white'; } catch(e) {}
+  // Apply the saved theme immediately (before DOMContentLoaded to avoid flash).
+  // The one-time migration changes the former default white theme to dark.
+  var saved = 'dark';
+  try {
+    var migrationKey = 'site-theme-dark-default-v1';
+    var stored = localStorage.getItem('site-theme');
+    var migrated = localStorage.getItem(migrationKey) === '1';
+    if (stored === 'white' && migrated) saved = 'white';
+    else if (stored === 'yellow' || stored === 'blue' || stored === 'dark') saved = stored;
+    localStorage.setItem(migrationKey, '1');
+  } catch(e) {}
   applyTheme(saved);
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -340,102 +348,6 @@ if (window.jQuery) {
   });
 })();
 
-// ── Scroll-spy — highlight the active section's nav link ─────────────────────
-(function () {
-  document.addEventListener('DOMContentLoaded', function () {
-    var links = document.querySelectorAll('.site-nav__link[href*="#"]');
-    if (!links.length) return;
-
-    // Build list of { el, link } pairs for anchors that exist on the page
-    var anchors = [];
-    links.forEach(function (link) {
-      // Article navigation points back to the homepage, not local headings.
-      if (link.origin !== window.location.origin || link.pathname !== window.location.pathname) return;
-      var hash = (link.getAttribute('href') || '').split('#')[1];
-      if (!hash) return;
-      var el = document.getElementById(hash);
-      if (el) anchors.push({ el: el, link: link });
-    });
-    if (!anchors.length) return;
-
-    var current = null;
-    var suppressUntil = 0;
-    var nav = document.querySelector('.site-nav');
-    var followUserScroll = !nav || nav.dataset.scrollRestored !== 'true';
-
-    // History restoration and loading fonts/images can emit scroll events.
-    // Preserve the restored nav position until the user starts navigating.
-    ['wheel', 'touchmove', 'keydown'].forEach(function (type) {
-      window.addEventListener(type, function () { followUserScroll = true; }, { passive: true, once: true });
-    });
-
-    // Scroll the nav strip so the active link is always visible
-    function scrollNavToLink(link) {
-      if (!nav) return;
-      var navRect  = nav.getBoundingClientRect();
-      var linkRect = link.getBoundingClientRect();
-      var pad = 12;
-      var visLeft  = linkRect.left  - navRect.left;
-      var visRight = linkRect.right - navRect.left;
-      if (visLeft < pad) {
-        nav.scrollLeft += visLeft - pad;
-      } else if (visRight > navRect.width - pad) {
-        nav.scrollLeft += visRight - navRect.width + pad;
-      }
-    }
-
-    function setActive(link, reveal) {
-      if (current === link) return;
-      links.forEach(function (l) { l.classList.remove('nav-active'); });
-      current = link;
-      if (current) {
-        current.classList.add('nav-active');
-        if (reveal) scrollNavToLink(current);
-      }
-    }
-
-    // Click: lock highlight + suppress scroll-spy for 1 s
-    // About Me: always scroll to top instead of jumping to anchor.
-    // Use capture phase so we fire before jQuery's bubble-phase smoothScroll handler.
-    links.forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        followUserScroll = true;
-        setActive(link, true);
-        suppressUntil = Date.now() + 1000;
-        if ((link.getAttribute('href') || '').indexOf('about-me') !== -1) {
-          e.preventDefault();
-          e.stopImmediatePropagation(); // block jQuery smoothScroll which fires in bubble phase
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      }, { capture: true });
-    });
-
-    var scrollPending = false;
-    function onScroll() {
-      if (Date.now() < suppressUntil) return;
-      if (scrollPending) return;
-      scrollPending = true;
-      requestAnimationFrame(function () {
-        scrollPending = false;
-        if (Date.now() < suppressUntil) return;
-        var offset = 80;
-        var scrollY = window.scrollY + offset;
-        var active = anchors[0].link;
-        for (var i = anchors.length - 1; i >= 0; i--) {
-          if (anchors[i].el.getBoundingClientRect().top + window.scrollY <= scrollY) {
-            active = anchors[i].link;
-            break;
-          }
-        }
-        setActive(active, followUserScroll);
-      });
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  });
-})();
-
 // Segmented control — move indicator to the active segment
 function moveSegIndicator(control, activeBtn) {
   var indicator = control.querySelector('.seg-indicator');
@@ -611,5 +523,3 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 })();
-
-// (scroll-spy and nav click handling moved above)

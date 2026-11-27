@@ -1,0 +1,43 @@
+---
+title: "What would a social science foundation model learn?"
+date: 2026-11-25
+lang: en
+translation_key: social-science-foundation-model
+description: "A reading of recent work on behavioral prediction, causal inference, and what it would take to simulate a market."
+---
+
+Suppose an online grocer asks what will happen if it knocks fifty cents off a tub of yogurt. I can think of three ways to answer. I could look at what shoppers bought the last time the price was this low. I could run an experiment and see how shoppers respond when the store changes the price. Or I could ask what happens over the next month, once competing sellers have seen the promotion and the platform has started ranking products differently. Each answer would help the grocer make a different decision.
+
+I started thinking about this while reading Centaur, a model trained to predict choices across psychology experiments. Could we do something similar for social science, training a shared model that could be adapted to many questions about human behavior? I think of a **Social World Model** as a research agenda that takes the idea beyond the next choice. Each of those yogurt questions calls for a different kind of evidence.
+
+![Three levels of a Social World Model. Behavior prediction is tested on held-out human decisions. Causal response is validated using randomized price tests or other credible causal designs. System dynamics is tested against observed feedback and spillovers over time.](https://raw.githubusercontent.com/zjy-levi/PicGOpictures/main/blog/social-world-model/social-world-model.svg){: style="width: 100%; max-width: 100%;"}
+
+*Original diagram based on the papers discussed below. The yogurt promotion illustrates how the evidence changes with the question.*
+
+## What will people choose?
+
+To build Centaur, Marcel Binz and colleagues adapted a language model to predict human responses using text versions of 160 psychology experiments. One test withheld participants from experiments the model had seen. My favorite test kept the rules of a two-step decision task fixed and swapped a story about spaceships for one about magic carpets. The model had seen the spaceship version during training. On the magic-carpet version, Centaur assigned higher likelihood to people's actual choices than either the base Llama model or a cognitive model designed for the task. The result shows that Centaur could carry some of what it learned over to a fresh presentation of the same decision. [Centaur](https://www.nature.com/articles/s41586-025-09215-4)
+
+Retail choices make the data structure harder to ignore. A discrete-choice model predicts which option a person will pick from the alternatives available to them. A shopper who switches to plain yogurt when their usual brand sells out tells us something about both products. A record of the purchase alone leaves out part of the decision. In their working paper on tabular foundation models, Liu Liu and Dan Zhang encode the available alternatives and differences in consumers' preferences. In their yogurt purchase panel, accounting for those persistent differences drove most of the gains in predicting purchases reserved for evaluation. The result makes me wonder how often the benefit of a larger model depends on what we give it as a single observation. [Tabular Foundation Models for Discrete Choice Estimation](https://arxiv.org/abs/2607.13314)
+
+There is also a difference between matching the share of people who choose an option and predicting *which* people choose it. Twin-2K-500, a public dataset with responses from 2,058 people across four survey waves, gives researchers a way to check both. The original study repeated some tasks in the final wave to see how reliably people reproduced their own answers. That gives researchers a human baseline for evaluating the model on those tasks. [Twin-2K-500](https://doi.org/10.1287/mksc.2025.0262)
+
+Tianyi Peng and colleagues later recruited people from the same panel for 19 new studies covering 164 preregistered outcomes. They paired each person's new answers with those of a digital twin, a language model prompted with that person's earlier Twin-2K-500 answers. On the new outcomes, the twins were only modestly more accurate than the same model without personal profiles. Across outcomes, the average correlation between twin and human responses was 0.20. I would want to see that kind of person-level check before using simulated shoppers to predict individual brand choices. [Digital twins benchmark](https://doi.org/10.1126/sciadv.aeh8260)
+
+## What changes when we intervene?
+
+A store often discounts yogurt at the same time it gives the product a prominent spot in the app. A purchase model could learn to forecast those promotion weeks quite well. If the store keeps placement fixed and randomly assigns shoppers to see different prices, it can estimate how much the price changes the rate of brand switching overall or within groups of shoppers. The experiment observes each shopper's choice at their assigned price. Their choice at the other price is still unknown.
+
+CausalFM takes the problem from a different angle. Yuchen Ma and colleagues train a model on synthetic datasets generated under explicit assumptions about which variables influence which others. The model can then use data from a new task to estimate effects without retraining. In their main comparison, the authors test it on ten synthetic datasets and a semi-synthetic Jobs benchmark that combines real data with simulated outcomes. They can score the estimates against known causal effects in those benchmarks. They report competitive results and leave validation in real A/B tests for future work. In a grocery store, the analyst would still need to justify how the study design isolates the effect of price. [CausalFM](https://proceedings.iclr.cc/paper_files/paper/2026/file/7f8cabaf2de70e1a9d3eb187f02bd58c-Paper-Conference.pdf)
+
+Human data can also help researchers make better use of synthetic answers. Mengxin Wang, Dennis J. Zhang, and Heng Zhang studied this in conjoint analysis, where researchers vary the attributes of hypothetical products to learn how people trade one feature off against another. Their method combines model-generated and human responses while using the latter to correct for bias. In a study of COVID-19 vaccine preferences, the approach reduced estimation error. I'd want to test that idea on actual purchase experiments, where the same shopper may answer a survey one way and spend their money another. [Large Language Models for Market Research](https://doi.org/10.1287/mksc.2025.0009)
+
+## What happens once everyone responds?
+
+Imagine the discount works in week one. A rival matches it the following week, and the platform starts showing both brands to shoppers who rarely buy yogurt. Today's sales change tomorrow's prices and what shoppers see. A system model has to account for that feedback. Adding more simulated shoppers can make the simulated average more precise while leaving the rules governing those reactions just as uncertain.
+
+In *General Social Agents*, Benjamin Manning and John Horton build agents using instructions grounded in social science theory and human data from a small set of games. In a preregistered test of initial human moves across a random sample of 1,500 games, the agents outperformed a cognitive hierarchy model (which assumes players reason through different numbers of steps), game-theoretic equilibrium predictions, and out-of-the-box agents on average. That tests choices that depend on what others might do. A market simulation would also have to get the sequence of reactions right, from the rival's repricing to the sales that follow. I would judge it against observed changes over time, including effects on sellers who never ran the promotion. [General Social Agents](https://www.nber.org/papers/w34937)
+
+I'd start with one product category. Fit a choice model to past purchases, test it on later shopping trips, and look at where it misses particular shoppers or products. Then compare its predicted responses to an actual randomized promotion. If the model holds up there, use a rollout across several markets to study what competing sellers do and how long the effects last. I'd keep a simple demand model in each comparison so I could see exactly what the more flexible model buys me.
+
+What draws me to this agenda is the chance to learn from the gap between those tests. If a model predicts which yogurt people usually buy but misjudges how much brand switching a price cut induces, I want to know what feature of the decision it missed. That feels like a research question I can work on now, even with a small dataset and one shelf of yogurt.
