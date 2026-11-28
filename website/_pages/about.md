@@ -4,7 +4,7 @@ title: About Me
 lang: en
 translation_key: about
 nav_key: about
-description: "Jinyu Zhang is a Ph.D. student in Quantitative Marketing at HKU Business School."
+description: "Jinyu Zhang is a second-year Ph.D. student in Quantitative Marketing at HKU Business School."
 author_profile: true
 redirect_from:
   - /about/
@@ -12,7 +12,7 @@ redirect_from:
 ---
 # Biography
 
-Jinyu Zhang is a Ph.D. student in Quantitative Marketing at HKU Business School, where he is advised by Professor [Junhong Chu](https://www.hkubs.hku.hk/people/junhong-chu/). His research examines how emerging technologies and evolving marketing practices reshape consumer behavior and digital markets, and how these changes create new opportunities for studying marketing phenomena. He uses field experiments, causal inference, machine learning, and multimodal data to study these questions.
+Jinyu Zhang is a second-year Ph.D. student in Quantitative Marketing at HKU Business School, where he is advised by Professor [Junhong Chu](https://www.hkubs.hku.hk/people/junhong-chu/). His research examines how emerging technologies and evolving marketing practices reshape consumer behavior and digital markets, and how these changes create new opportunities for studying marketing phenomena. He uses field experiments, causal inference, machine learning, and multimodal data to study these questions.
 
 Before beginning his doctoral studies, Jinyu earned a B.B.A. in Big Data Management and Application and a B.Econ. in Financial Technology at Xi’an Jiaotong University. He previously worked as a research assistant at HKU Business School and Peking University HSBC Business School. He is a Research Associate at the [AI² Lab](https://ai2lab.net/)@[CMAO](https://camo.hku.hk/) at HKU Business School now.
 

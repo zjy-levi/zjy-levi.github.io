@@ -13,7 +13,8 @@
 
   <div class="author__content">
     <h3 class="author__name">{{ author.name }}</h3>
-    {% if site.description %}<p class="author__bio">{{ site.description }}</p>{% endif %}
+    {% assign author_bio = page.description | default: site.description %}
+    {% if author_bio %}<p class="author__bio">{{ author_bio }}</p>{% endif %}
     {% if site.visiting %}<p class="author__bio">{{ site.visiting }}</p>{% endif %}
   </div>
 

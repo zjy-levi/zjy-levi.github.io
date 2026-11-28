@@ -70,6 +70,12 @@
   --seg-active-text: #ffffff;
   /* glow (ask-me-btn breathing animation) */
   --glow-rgb:        0, 0, 0;
+  /* restrained teal accents inspired by the reference site's link palette */
+  --text-accent:     #2b7a94;
+  --text-accent-hover: #1d6074;
+  --heading-primary: #315a6c;
+  --heading-secondary: #486c7b;
+  --text-muted:      #71777b;
 }
 
 [data-theme="yellow"] {
@@ -93,6 +99,11 @@
   --seg-inactive:    #8a7055;
   --seg-active-text: #ffffff;
   --glow-rgb:        180, 128, 40;
+  --text-accent:     #246f68;
+  --text-accent-hover: #185850;
+  --heading-primary: #4b5538;
+  --heading-secondary: #526c68;
+  --text-muted:      #736d60;
 }
 
 [data-theme="blue"] {
@@ -116,6 +127,11 @@
   --seg-inactive:    #6a8aaa;
   --seg-active-text: #ffffff;
   --glow-rgb:        38, 88, 155;
+  --text-accent:     #2b6f9a;
+  --text-accent-hover: #215779;
+  --heading-primary: #294f75;
+  --heading-secondary: #3c6684;
+  --text-muted:      #647489;
 }
 
 [data-theme="dark"] {
@@ -139,6 +155,11 @@
   --seg-inactive:    #666660;
   --seg-active-text: #111110;
   --glow-rgb:        220, 210, 180;
+  --text-accent:     #8bc8d4;
+  --text-accent-hover: #b3e0e6;
+  --heading-primary: #9bd0d3;
+  --heading-secondary: #a4c3d0;
+  --text-muted:      #aaa99f;
 }
 
 .paper-box {
@@ -1163,18 +1184,21 @@ body, #main {
     ::-moz-selection { background: rgba(160, 180, 220, 0.35); color: #ffffff; }
 
     body, .page__content, .page__content p, .page__content li,
-    .page__content h1, .page__content h2, .page__content h3,
-    .page__content h4, .page__content h5, .page__content h6,
-    .author__name, .author__bio, .author__direction,
+    .author__bio, .author__direction,
     .masthead, .greedy-nav, .greedy-nav a,
     .nav__title, .page__footer {
         color: #e8e6df;
     }
 
-    .page__content a {
-        color: #a8c0d8;
-        &:hover { color: #c8daf0; }
+    .page__content a:not(.ask-me-btn):not(.app-card) {
+        color: var(--text-accent);
+        &:hover { color: var(--text-accent-hover); }
     }
+
+    .page__content h1, .page__content h2 { color: var(--heading-primary); }
+    .page__content h3, .page__content h4,
+    .page__content h5, .page__content h6 { color: var(--heading-secondary); }
+    .author__name { color: var(--heading-primary); }
 
     .author-highlight { color: #e8e6df; }
     .highlight-red { color: #ff8b8b; }
@@ -1401,6 +1425,43 @@ body, #main {
 .blog-insight__link {
     font-size: 0.95rem;
     font-weight: 700;
+}
+
+/* A small color hierarchy keeps long research pages readable while giving
+   section titles, links, and supporting labels distinct visual roles. */
+.page__content h1,
+.page__content h2 {
+    color: var(--heading-primary);
+}
+
+.page__content h3,
+.page__content h4,
+.page__content h5,
+.page__content h6 {
+    color: var(--heading-secondary);
+}
+
+.page__content a:not(.ask-me-btn):not(.app-card) {
+    color: var(--text-accent);
+
+    &:hover,
+    &:focus-visible {
+        color: var(--text-accent-hover);
+    }
+}
+
+.sidebar .author__name {
+    color: var(--heading-primary);
+}
+
+.blog-home-eyebrow,
+.blog-insight__topic,
+.blog-database__heading > p {
+    color: var(--text-muted);
+}
+
+.blog-insight__link {
+    color: var(--text-accent);
 }
 
 @media (max-width: 900px) {

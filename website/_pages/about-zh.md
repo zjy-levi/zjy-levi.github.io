@@ -4,16 +4,16 @@ title: 关于我
 lang: zh
 translation_key: about
 nav_key: about
-description: "Jinyu Zhang，香港大学商学院量化营销博士生。"
+description: "张锦羽，香港大学商学院量化营销专业二年级博士生。"
 author_profile: true
 redirect_from:
   - /zh/about/
 ---
 # 个人简介
 
-张锦羽 是香港大学商学院量化营销专业博士生，导师为 [楚军红](https://www.hkubs.hku.hk/people/junhong-chu/) 教授。他的研究关注新兴技术与不断演变的营销实践如何重塑消费者行为与数字市场，以及这些变化如何为研究营销现象创造新的机会。他使用田野实验、因果推断、机器学习与多模态数据来研究上述问题。
+张锦羽是香港大学商学院量化营销专业二年级博士生，导师为 [楚军红](https://www.hkubs.hku.hk/people/junhong-chu/) 教授。他的研究关注新兴技术与不断演变的营销实践如何重塑消费者行为与数字市场，以及这些变化如何为研究营销现象创造新的机会。他使用田野实验、因果推断、机器学习与多模态数据来研究上述问题。
 
-在开始博士阶段之前，张锦羽 于西安交通大学取得大数据管理与应用专业工商管理学学士与金融科技专业经济学学士学位。他此前曾任香港大学商学院与北京大学汇丰商学院的科研助理。现任香港大学商学院 [AI落地实验室(AI² Lab)](https://ai2lab.net/)@[CMAO](https://camo.hku.hk/) 研究助理（Research Associate）。
+在开始博士阶段之前，张锦羽于西安交通大学取得大数据管理与应用专业工商管理学学士与金融科技专业经济学学士学位。他此前曾任香港大学商学院与北京大学汇丰商学院的科研助理。现任香港大学商学院 [AI落地实验室(AI² Lab)](https://ai2lab.net/)@[CMAO](https://camo.hku.hk/) 研究助理（Research Associate）。
 
 ## 教育背景
 
