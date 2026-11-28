@@ -1237,6 +1237,43 @@ body, #main {
     &:hover:not(.active) { transform: scale(1.18); }
 }
 
+/* Native disclosure controls for presentation records under each paper. */
+.research-presentations {
+    margin: 0.6rem 0 1rem;
+
+    > summary {
+        width: fit-content;
+        padding: 0.2rem 0.35rem;
+        border-radius: 4px;
+        color: var(--c-text);
+        cursor: pointer;
+        font-weight: 600;
+
+        &::marker {
+            color: var(--seg-inactive);
+            font-size: 0.8em;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--masthead-border);
+            outline-offset: 2px;
+        }
+    }
+
+    &[open] > summary {
+        margin-bottom: 0.45rem;
+    }
+
+    ul {
+        margin: 0.25rem 0 0.75rem;
+        padding-left: 1.5rem;
+    }
+
+    li {
+        margin-bottom: 0.35rem;
+    }
+}
+
 /* Full-width blog reading desk: make the Notion library the main content,
    then surface a few connected insights from the longer notes. */
 #main.blog-index-main {

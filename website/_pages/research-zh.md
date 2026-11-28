@@ -17,16 +17,26 @@ redirect_from:
 
 与 [Junhong Chu](https://www.hkubs.hku.hk/people/junhong-chu/) 合作。
 
-- **2026-10:** 香港量化营销线上brown bag（Hong Kong Quant Marketing Virtual Brown Bag），报告人：Jinyu Zhang。
+<details class="research-presentations">
+  <summary>报告信息</summary>
+  <ul>
+    <li><strong>2026-10:</strong> 香港量化营销线上brown bag（Hong Kong Quant Marketing Virtual Brown Bag），报告人：Jinyu Zhang。</li>
+  </ul>
+</details>
 
 ### Unpacking the Incentive Conditions of Referral Programs: Evidence from a Large-Scale Field Experiment
 
 与 [Mengzhou (Austin) Zhuang](https://www.hkubs.hku.hk/people/mengzhou-austin-zhuang/) 合作。
 
-- **即将举行，2027:** [EMAC Spring Conference](https://emac2027.org/)，意大利罗马 Luiss University；报告人：Mengzhou (Austin) Zhuang。
-- **2026-06:** [ISMS Marketing Science Conference](https://novasbe.maglr.com/2026-isms-marketing-science-conference)，葡萄牙 Carcavelos，Nova School of Business and Economics；报告人：Mengzhou (Austin) Zhuang。
-- **2026-06:** [European Marketing Academy (EMAC) Annual Conference](https://conferences.emac.academy/2026spring/)，英国巴斯 University of Bath School of Management；报告人：Mengzhou (Austin) Zhuang。
-- **2025-12:** 香港量化营销线上brown bag（Hong Kong Quant Marketing Virtual Brown Bag），报告人：Mengzhou (Austin) Zhuang。
+<details class="research-presentations">
+  <summary>报告信息</summary>
+  <ul>
+    <li><strong>即将举行，2027:</strong> <a href="https://emac2027.org/">EMAC Spring Conference</a>，意大利罗马 Luiss University；报告人：Mengzhou (Austin) Zhuang。</li>
+    <li><strong>2026-06:</strong> <a href="https://novasbe.maglr.com/2026-isms-marketing-science-conference">ISMS Marketing Science Conference</a>，葡萄牙 Carcavelos，Nova School of Business and Economics；报告人：Mengzhou (Austin) Zhuang。</li>
+    <li><strong>2026-06:</strong> <a href="https://conferences.emac.academy/2026spring/">European Marketing Academy (EMAC) Annual Conference</a>，英国巴斯 University of Bath School of Management；报告人：Mengzhou (Austin) Zhuang。</li>
+    <li><strong>2025-12:</strong> 香港量化营销线上brown bag（Hong Kong Quant Marketing Virtual Brown Bag），报告人：Mengzhou (Austin) Zhuang。</li>
+  </ul>
+</details>
 
 ## 在研项目
 
