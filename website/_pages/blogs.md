@@ -19,3 +19,14 @@ author_profile: true
 {% else %}
 <p>Posts will appear here.</p>
 {% endif %}
+
+## Paper Reading Database
+
+<div class="notion-database-embed">
+  <iframe
+    src="https://decisive-cocoa-295.notion.site/28c8d3e069f481de9e34ddfbb4d42603?v=28c8d3e069f4814d8bfb000c0f11195e"
+    title="Paper Read Zotero database"
+    loading="lazy"
+    allowfullscreen>
+  </iframe>
+</div>
