@@ -1,6 +1,9 @@
 ---
 permalink: /
 title: About Me
+lang: en
+translation_key: about
+nav_key: about
 description: "Jinyu Zhang is a Ph.D. student in Quantitative Marketing at HKU Business School."
 author_profile: true
 redirect_from:

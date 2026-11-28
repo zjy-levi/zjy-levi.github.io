@@ -1,10 +1,9 @@
 ---
 layout: default
 ---
-{% assign translations = site.blogs | where: "translation_key", page.translation_key | sort: "lang" %}
 {% if page.lang == "zh" %}
   {% assign back_label = "返回主页" %}
-  {% assign language_label = "切换语言" %}
+  {% assign home_url = "/zh/" %}
   {% assign share_label = "复制链接" %}
   {% assign cite_label = "复制引用" %}
   {% assign copied_label = "链接已复制" %}
@@ -13,7 +12,7 @@ layout: default
   {% assign citation_failed_label = "复制失败，请手动选择并复制下方的 BibTeX 引用。" %}
 {% else %}
   {% assign back_label = "Back to homepage" %}
-  {% assign language_label = "Article language" %}
+  {% assign home_url = "/" %}
   {% assign share_label = "Copy link" %}
   {% assign cite_label = "Copy citation" %}
   {% assign copied_label = "Link copied" %}
@@ -24,12 +23,7 @@ layout: default
 
 <div class="blog-post">
   <div class="blog-toolbar">
-    <a class="blog-back" href="{{ '/' | relative_url }}#-blogs" target="_self"><i class="fas fa-arrow-left" aria-hidden="true"></i> {{ back_label }}</a>
-    <nav class="seg-control blog-language" aria-label="{{ language_label }}">
-      {% for translation in translations %}
-        <a class="seg-btn{% if translation.url == page.url %} active{% endif %}" href="{{ translation.url | relative_url }}" hreflang="{{ translation.lang }}" lang="{{ translation.lang }}" target="_self"{% if translation.url == page.url %} aria-current="page"{% endif %}>{% if translation.lang == "zh" %}中文{% else %}English{% endif %}</a>
-      {% endfor %}
-    </nav>
+    <a class="blog-back" href="{{ home_url | relative_url }}" target="_self"><i class="fas fa-arrow-left" aria-hidden="true"></i> {{ back_label }}</a>
   </div>
 
   <header class="blog-header">
@@ -48,6 +42,6 @@ layout: default
     </div>
     <p class="blog-share-status" role="status" aria-live="polite"></p>
     {% include blog-citation.html %}
-    <p class="blog-footer__back"><a class="blog-back" href="{{ '/' | relative_url }}#-blogs" target="_self"><i class="fas fa-arrow-left" aria-hidden="true"></i> {{ back_label }}</a></p>
+    <p class="blog-footer__back"><a class="blog-back" href="{{ home_url | relative_url }}" target="_self"><i class="fas fa-arrow-left" aria-hidden="true"></i> {{ back_label }}</a></p>
   </footer>
 </div>

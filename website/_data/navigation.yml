@@ -1,9 +1,18 @@
 main:
-  - title: "About Me"
+  - key: about
+    title: "About Me"
+    title_zh: "关于我"
     url: "/"
+    url_zh: "/zh/"
 
-  - title: "Research"
+  - key: research
+    title: "Research"
+    title_zh: "研究"
     url: "/research/"
+    url_zh: "/zh/research/"
 
-  - title: "Blogs"
+  - key: blogs
+    title: "Blogs"
+    title_zh: "博客"
     url: "/blogs/"
+    url_zh: "/zh/blogs/"

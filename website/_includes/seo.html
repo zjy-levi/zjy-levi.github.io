@@ -2,9 +2,18 @@
 {% assign canonical_url = page.url | replace: "/index.html", "/" | absolute_url %}
 
 <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
-{% if page.collection == 'blogs' %}
-  {% assign blog_translations = site.blogs | where: "translation_key", page.translation_key %}
-  {% for translation in blog_translations %}
+{%- comment -%}
+Declare the language alternates for the current document. Posts are paired
+inside the `blogs` collection; the site pages are paired through
+`site.pages`. Both use the shared `translation_key`.
+{%- endcomment -%}
+{% if page.translation_key %}
+  {% if page.collection == 'blogs' %}
+    {% assign translations = site.blogs | where: "translation_key", page.translation_key %}
+  {% else %}
+    {% assign translations = site.pages | where: "translation_key", page.translation_key %}
+  {% endif %}
+  {% for translation in translations %}
     <link rel="alternate" hreflang="{{ translation.lang }}" href="{{ translation.url | absolute_url }}">
   {% endfor %}
 {% endif %}

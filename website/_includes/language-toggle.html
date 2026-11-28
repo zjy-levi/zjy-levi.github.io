@@ -1,0 +1,41 @@
+{%- comment -%}
+Resolves the sibling translation of the current document and renders a single
+pill that switches language in place.
+
+Documents are paired by `translation_key`. The sibling is looked up first among
+`site.pages` (the About / Research / Blogs index pairs) and then among
+`site.blogs` (the article pairs), picking the entry whose `lang` differs from
+the current page. If a document has no sibling the button falls back to the
+Chinese homepage (or the English one from a Chinese page) so the control is
+never dead.
+{%- endcomment -%}
+
+{%- assign current_lang = page.lang | default: 'en' -%}
+{%- if current_lang == 'zh' -%}
+  {%- assign alt_lang = 'en' -%}
+  {%- assign alt_label = 'English' -%}
+  {%- assign alt_aria = 'Switch to the English version' -%}
+  {%- assign fallback_url = '/' | relative_url -%}
+{%- else -%}
+  {%- assign alt_lang = 'zh' -%}
+  {%- assign alt_label = '中文' -%}
+  {%- assign alt_aria = '切换到中文版' -%}
+  {%- assign fallback_url = '/zh/' | relative_url -%}
+{%- endif -%}
+
+{%- assign alt_url = '' -%}
+{%- if page.translation_key -%}
+  {%- assign page_siblings = site.pages | where: "translation_key", page.translation_key -%}
+  {%- for sibling in page_siblings -%}
+    {%- if sibling.lang == alt_lang and alt_url == '' -%}{%- assign alt_url = sibling.url -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if alt_url == '' -%}
+    {%- assign post_siblings = site.blogs | where: "translation_key", page.translation_key -%}
+    {%- for sibling in post_siblings -%}
+      {%- if sibling.lang == alt_lang and alt_url == '' -%}{%- assign alt_url = sibling.url -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if alt_url == '' -%}{%- assign alt_url = fallback_url -%}{%- endif -%}
+
+<a class="lang-toggle" href="{{ alt_url | relative_url }}" hreflang="{{ alt_lang }}" lang="{{ alt_lang }}" target="_self" aria-label="{{ alt_aria }}" title="{{ alt_aria }}">{{ alt_label }}</a>

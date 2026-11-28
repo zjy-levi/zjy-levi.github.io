@@ -98,7 +98,10 @@
 // ── Theme Switcher ──────────────────────────────────────────────────────────
 (function () {
   var THEMES = ['white', 'yellow', 'blue', 'dark'];
-  var LABELS = { white: 'Pure White', yellow: 'Warm Yellow', blue: 'Cool Blue', dark: 'Dark' };
+  var isZh = document.documentElement.lang === 'zh';
+  var LABELS = isZh
+    ? { white: '纯白', yellow: '暖黄', blue: '冷蓝', dark: '深色' }
+    : { white: 'Pure White', yellow: 'Warm Yellow', blue: 'Cool Blue', dark: 'Dark' };
 
   function applyTheme(theme) {
     if (theme === 'white') {
@@ -128,7 +131,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     var switcher = document.createElement('div');
     switcher.id = 'theme-switcher';
-    switcher.setAttribute('aria-label', 'Choose colour theme');
+    switcher.setAttribute('aria-label', isZh ? '选择配色主题' : 'Choose colour theme');
     THEMES.forEach(function (t) {
       var btn = document.createElement('button');
       btn.className = 'theme-dot';
@@ -468,7 +471,7 @@ document.addEventListener('DOMContentLoaded', function() {
       closeButton = document.createElement('button');
       closeButton.type = 'button';
       closeButton.className = 'talk-video-dialog__close';
-      closeButton.setAttribute('aria-label', 'Close video');
+      closeButton.setAttribute('aria-label', document.documentElement.lang === 'zh' ? '关闭视频' : 'Close video');
       closeButton.textContent = '\u00d7';
       header.appendChild(title);
       header.appendChild(closeButton);

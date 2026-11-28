@@ -619,6 +619,70 @@ body, #main {
     }
 }
 
+/* ── Language toggle — switches the whole site between EN and 中文 ────────── */
+
+.site-nav__lang {
+    display: flex;
+    align-items: center;
+    margin-left: 0.35em;
+    padding-left: 0.7em;
+    border-left: 1px solid var(--masthead-border);
+}
+
+.lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3em 0.7em;
+    border: 1.5px solid var(--c-border);
+    border-radius: 7px;
+    background: linear-gradient(135deg, var(--c-bg-start) 0%, var(--c-bg-end) 100%);
+    color: inherit;
+    font-size: 0.82em;
+    line-height: 1.5;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: background 0.2s ease, border-color 0.2s ease;
+
+    &:focus {
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(var(--glow-rgb), 0.08);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .lang-toggle:hover {
+        background: linear-gradient(135deg, var(--c-hover-start) 0%, var(--c-hover-end) 100%);
+        border-color: var(--c-hover-border);
+    }
+}
+
+[data-theme="dark"] .lang-toggle {
+    color: #e8e6df;
+}
+
+/* ── Chinese typography ───────────────────────────────────────────────────── */
+
+/* Chinese glyphs are denser and need more leading than Latin at the same
+   size; long unbroken strings also need to be allowed to wrap. */
+:lang(zh) {
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+:lang(zh) h1,
+:lang(zh) h2,
+:lang(zh) h3,
+:lang(zh) h4 {
+    line-height: 1.5;
+}
+
+:lang(zh) .site-nav__link,
+:lang(zh) .lang-toggle {
+    line-height: 1.5;
+}
+
 /* 3. Sidebar: JS pins to fixed position (CSS sticky unreliable — see custom-scripts.js) */
 /* Remove intro animation globally — prevents stacking context that breaks sidebar on all screen sizes */
 #main {

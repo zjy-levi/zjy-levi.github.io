@@ -1,11 +1,28 @@
+{%- comment -%}
+The navigation is language-aware: each entry carries an English and a Chinese
+title and URL, and the variant matching the current page's language is
+rendered. `nav_key` on the current document decides which section is marked
+active, so a page and its translation always highlight the same entry.
+{%- endcomment -%}
+{%- assign nav_lang = page.lang | default: 'en' -%}
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
-      <nav class="site-nav" aria-label="Main navigation">
+      <nav class="site-nav" aria-label="{% if nav_lang == 'zh' %}主导航{% else %}Main navigation{% endif %}">
         <ul class="site-nav__links">
           {% for link in site.data.navigation.main %}
-            <li><a href="{{ link.url | relative_url }}" class="site-nav__link{% if page.url == link.url %} nav-active{% endif %}" target="_self"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+            {% if nav_lang == 'zh' %}
+              {% assign link_title = link.title_zh | default: link.title %}
+              {% assign link_url = link.url_zh | default: link.url %}
+            {% else %}
+              {% assign link_title = link.title %}
+              {% assign link_url = link.url %}
+            {% endif %}
+            {% assign is_active = false %}
+            {% if page.nav_key and link.key and page.nav_key == link.key %}{% assign is_active = true %}{% endif %}
+            <li><a href="{{ link_url | relative_url }}" class="site-nav__link{% if is_active %} nav-active{% endif %}" target="_self"{% if is_active %} aria-current="page"{% endif %}>{{ link_title }}</a></li>
           {% endfor %}
+          <li class="site-nav__lang">{% include language-toggle.html %}</li>
         </ul>
       </nav>
     </div>

@@ -1,6 +1,9 @@
 ---
 permalink: /research/
 title: Research
+lang: en
+translation_key: research
+nav_key: research
 author_profile: true
 redirect_from:
   - /working-papers/
@@ -23,7 +26,7 @@ With [Mengzhou (Austin) Zhuang](https://www.hkubs.hku.hk/people/mengzhou-austin-
 - **Forthcoming, 2027:** [EMAC Spring Conference](https://emac2027.org/), Luiss University, Rome, Italy; scheduled presentation by Mengzhou (Austin) Zhuang.
 - **2026-06:** [ISMS Marketing Science Conference](https://novasbe.maglr.com/2026-isms-marketing-science-conference), Nova School of Business and Economics, Carcavelos, Portugal; presented by Mengzhou (Austin) Zhuang.
 - **2026-06:** [European Marketing Academy (EMAC) Annual Conference](https://conferences.emac.academy/2026spring/), University of Bath School of Management, Bath, United Kingdom; presented by Mengzhou (Austin) Zhuang.
-- **2025-12:** HKU Virtual Brown Bag (online), presented by Mengzhou (Austin) Zhuang.
+- **2025-12:** Hong Kong Quant Marketing Virtual Brown Bag (online), presented by Mengzhou (Austin) Zhuang.
 
 ## Ongoing Project
 

@@ -1,20 +1,37 @@
-{%- assign citation_page = site.blogs | where: 'translation_key', page.translation_key | where: 'lang', 'en' | first | default: page -%}
+{%- comment -%}
+The citation follows the language of the page being read, so a Chinese reader
+gets the Chinese title and URL. If a translation has no entry of its own (or no
+translation exists at all), the canonical English entry is used instead.
+{%- endcomment -%}
+{%- assign ui_lang = page.lang | default: 'en' -%}
+{%- assign siblings = site.blogs | where: 'translation_key', page.translation_key -%}
+{%- assign citation_page = siblings | where: 'lang', ui_lang | first -%}
+{%- if citation_page == nil -%}
+  {%- assign citation_page = siblings | where: 'lang', 'en' | first | default: page -%}
+{%- endif -%}
 {%- assign citation_author = citation_page.citation_author | default: citation_page.author -%}
 {%- capture default_key -%}{{ citation_page.translation_key | default: citation_page.slug | slugify }}{{ citation_page.date | date: '%Y' }}{%- endcapture -%}
 {%- assign citation_key = citation_page.citation_key | default: default_key | slugify -%}
 {%- assign brace_open = '{' -%}
 {%- assign brace_close = '}' -%}
+{%- if ui_lang == 'zh' -%}
+  {%- assign bibtex_note = '博客文章' -%}
+  {%- assign citation_heading = '引用' -%}
+{%- else -%}
+  {%- assign bibtex_note = 'Blog post' -%}
+  {%- assign citation_heading = 'Citation' -%}
+{%- endif -%}
 {%- capture bibtex -%}
 @misc{ {{- citation_key -}},
   author = {{ brace_open }}{% include bibtex-text.html text=citation_author %}{{ brace_close }},
   title = {{ brace_open }}{% include bibtex-text.html text=citation_page.title %}{{ brace_close }},
   year = {{ brace_open }}{{ citation_page.date | date: '%Y' }}{{ brace_close }},
-  month = {{ citation_page.date | date: '%b' | downcase }},
+  month = {{ brace_open }}{{ citation_page.date | date: '%b' | downcase }}{{ brace_close }},
   url = {{ brace_open }}{{ citation_page.url | absolute_url }}{{ brace_close }},
-  note = {Blog post}
+  note = {{ brace_open }}{{ bibtex_note }}{{ brace_close }}
 }
 {%- endcapture -%}
 <section class="blog-citation" aria-labelledby="blog-citation-title">
-  <h2 id="blog-citation-title">Citation</h2>
+  <h2 id="blog-citation-title">{{ citation_heading }}</h2>
   <pre class="blog-citation__box" tabindex="0" aria-labelledby="blog-citation-title"><code id="blog-bibtex">{{ bibtex | escape }}</code></pre>
 </section>
