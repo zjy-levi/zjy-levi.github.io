@@ -20,7 +20,7 @@ redirect_from:
 <details class="research-presentations">
   <summary>报告信息</summary>
   <ul>
-    <li><strong>2026-10:</strong> 香港量化营销线上brown bag（Hong Kong Quant Marketing Virtual Brown Bag），报告人：Jinyu Zhang。</li>
+    <li><strong>2026-10:</strong> 香港量化营销线上brown bag（Hong Kong Quant Marketing Virtual Brown Bag）。</li>
   </ul>
 </details>
 
@@ -31,10 +31,10 @@ redirect_from:
 <details class="research-presentations">
   <summary>报告信息</summary>
   <ul>
-    <li><strong>即将举行，2027:</strong> <a href="https://emac2027.org/">EMAC Spring Conference</a>，意大利罗马 Luiss University；报告人：Mengzhou (Austin) Zhuang。</li>
-    <li><strong>2026-06:</strong> <a href="https://novasbe.maglr.com/2026-isms-marketing-science-conference">ISMS Marketing Science Conference</a>，葡萄牙 Carcavelos，Nova School of Business and Economics；报告人：Mengzhou (Austin) Zhuang。</li>
-    <li><strong>2026-06:</strong> <a href="https://conferences.emac.academy/2026spring/">European Marketing Academy (EMAC) Annual Conference</a>，英国巴斯 University of Bath School of Management；报告人：Mengzhou (Austin) Zhuang。</li>
-    <li><strong>2025-12:</strong> 香港量化营销线上brown bag（Hong Kong Quant Marketing Virtual Brown Bag），报告人：Mengzhou (Austin) Zhuang。</li>
+    <li><strong>即将举行，2027:</strong> <a href="https://emac2027.org/">EMAC Spring Conference</a>，意大利罗马 Luiss University。</li>
+    <li><strong>2026-06:</strong> <a href="https://novasbe.maglr.com/2026-isms-marketing-science-conference">ISMS Marketing Science Conference</a>，葡萄牙 Carcavelos，Nova School of Business and Economics。</li>
+    <li><strong>2026-06:</strong> <a href="https://conferences.emac.academy/2026spring/">European Marketing Academy (EMAC) Annual Conference</a>，英国巴斯 University of Bath School of Management。</li>
+    <li><strong>2025-12:</strong> 香港量化营销线上brown bag（Hong Kong Quant Marketing Virtual Brown Bag）。</li>
   </ul>
 </details>
 
@@ -43,3 +43,5 @@ redirect_from:
 ### Personalization, Trust, and Preference Disclosure in LLM Shopping Agent
 
 与 [AI² Lab](https://ai2lab.net/) 的合作者共同开展。
+
+- **2027-02：** [3rd Workshop on LLMs for E-Commerce](https://llm4ecommerce.github.io/)，WSDM '27（香港）。

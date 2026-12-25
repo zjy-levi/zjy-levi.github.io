@@ -20,7 +20,7 @@ With [Junhong Chu](https://www.hkubs.hku.hk/people/junhong-chu/).
 <details class="research-presentations">
   <summary>Presentations</summary>
   <ul>
-    <li><strong>2026-10:</strong> Hong Kong Quant Marketing Virtual Brown Bag (online), presented by Jinyu Zhang.</li>
+    <li><strong>2026-10:</strong> Hong Kong Quant Marketing Virtual Brown Bag (online).</li>
   </ul>
 </details>
 
@@ -31,10 +31,10 @@ With [Mengzhou (Austin) Zhuang](https://www.hkubs.hku.hk/people/mengzhou-austin-
 <details class="research-presentations">
   <summary>Presentations</summary>
   <ul>
-    <li><strong>Forthcoming, 2027:</strong> <a href="https://emac2027.org/">EMAC Spring Conference</a>, Luiss University, Rome, Italy; scheduled presentation by Mengzhou (Austin) Zhuang.</li>
-    <li><strong>2026-06:</strong> <a href="https://novasbe.maglr.com/2026-isms-marketing-science-conference">ISMS Marketing Science Conference</a>, Nova School of Business and Economics, Carcavelos, Portugal; presented by Mengzhou (Austin) Zhuang.</li>
-    <li><strong>2026-06:</strong> <a href="https://conferences.emac.academy/2026spring/">European Marketing Academy (EMAC) Annual Conference</a>, University of Bath School of Management, Bath, United Kingdom; presented by Mengzhou (Austin) Zhuang.</li>
-    <li><strong>2025-12:</strong> Hong Kong Quant Marketing Virtual Brown Bag (online), presented by Mengzhou (Austin) Zhuang.</li>
+    <li><strong>Forthcoming, 2027:</strong> <a href="https://emac2027.org/">EMAC Spring Conference</a>, Luiss University, Rome, Italy.</li>
+    <li><strong>2026-06:</strong> <a href="https://novasbe.maglr.com/2026-isms-marketing-science-conference">ISMS Marketing Science Conference</a>, Nova School of Business and Economics, Carcavelos, Portugal.</li>
+    <li><strong>2026-06:</strong> <a href="https://conferences.emac.academy/2026spring/">European Marketing Academy (EMAC) Annual Conference</a>, University of Bath School of Management, Bath, United Kingdom.</li>
+    <li><strong>2025-12:</strong> Hong Kong Quant Marketing Virtual Brown Bag (online).</li>
   </ul>
 </details>
 
@@ -43,3 +43,5 @@ With [Mengzhou (Austin) Zhuang](https://www.hkubs.hku.hk/people/mengzhou-austin-
 ### Personalization, Trust, and Preference Disclosure in LLM Shopping Agent
 
 With my co-authors @ [AI² Lab](https://ai2lab.net/)
+
+- **2027-02:** [3rd Workshop on LLMs for E-Commerce](https://llm4ecommerce.github.io/), WSDM '27 (Hong Kong).
